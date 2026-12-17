@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goldkruste – Handgemachtes Sauerteigbrot aus Hamburg</title>
+  <meta name="description" content="Goldkruste ist eine häusliche Mikro-Bäckerei in Hamburg. Bestellen Sie artisanales Sauerteigbrot und süße Gebäck online – Abholung am Wochenende." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #b24a0f;
+      --accent-dark: #9a4415;
+      --accent-light: #f7ece4;
+      --ink: #2b2118;
+      --ink-soft: #5c5045;
+      --paper: #fdfaf6;
+      --card: #ffffff;
+      --line: #eee3d8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    h1 { font-size: 48px; }
+    h2 { font-size: 36px; }
+    h3 { font-size: 24px; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 250, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand svg { color: var(--accent); }
+
+    .nav-links {
+      display: none;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 8px rgba(178, 74, 15, 0.25);
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(178, 74, 15, 0.3);
+    }
+
+    .btn-nav { padding: 10px 22px; font-size: 15px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 56px 0 72px; }
+
+    .hero-grid {
+      display: grid;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 6px 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 { margin-bottom: 18px; }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p.lede {
+      font-size: 18px;
+      color: var(--ink-soft);
+      max-width: 46ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta svg { color: var(--accent); flex-shrink: 0; }
+
+    .hero-media {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 48px rgba(43, 33, 24, 0.16);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: 72px 0; }
+
+    .section-head {
+      max-width: 60ch;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-head h2 { margin-bottom: 12px; }
+
+    .section-head p { color: var(--ink-soft); }
+
+    /* ---------- Features ---------- */
+    .features { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .cards {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(43, 33, 24, 0.1);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-light);
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .card h3 { margin-bottom: 10px; }
+
+    .card p { color: var(--ink-soft); font-size: 15px; }
+
+    /* ---------- Testimonials ---------- */
+    .quotes {
+      display: grid;
+      gap: 24px;
+    }
+
+    .quote {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stars { color: var(--accent); letter-spacing: 2px; }
+
+    .quote blockquote {
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .quote .who {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: auto;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .who strong { display: block; font-size: 15px; }
+    .who span { font-size: 13px; color: var(--ink-soft); }
+
+    /* ---------- Final CTA ---------- */
+    .cta {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta h2 { margin-bottom: 14px; color: #fff; }
+
+    .cta p {
+      max-width: 52ch;
+      margin: 0 auto 32px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 17px;
+    }
+
+    .btn-invert {
+      background: #ffffff;
+      color: var(--accent-dark);
+      box-shadow: none;
+    }
+
+    .btn-invert:hover {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .cta small {
+      display: block;
+      margin-top: 18px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    footer .brand { justify-content: center; margin-bottom: 8px; font-size: 18px; }
+
+    /* ---------- Responsive ---------- */
+    @media (min-width: 640px) {
+      .cards, .quotes { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .hero { padding: 88px 0 104px; }
+      .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 64px; }
+      section { padding: 104px 0; }
+      .cards, .quotes { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Goldkruste Startseite">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3c-2 0-3.5 1.4-3.5 3.2 0 .9.4 1.7 1 2.3C7.4 8.9 6 10.6 6 12.7c0 1.4.6 2.6 1.5 3.4C6.6 16.8 6 17.9 6 19c0 1.1 2.7 2 6 2s6-.9 6-2c0-1.1-.6-2.2-1.5-2.9.9-.8 1.5-2 1.5-3.4 0-2.1-1.4-3.8-3.5-4.2.6-.6 1-1.4 1-2.3C15.5 4.4 14 3 12 3Z" />
+        </svg>
+        Goldkruste
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-links">
+          <li><a href="#warum">Warum Goldkruste</a></li>
+          <li><a href="#stimmen">Stimmen</a></li>
+          <li><a href="#vorbestellen">Abholung</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-nav" href="#vorbestellen">Jetzt vorbestellen</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Hamburger Mikro-Bäckerei</span>
+          <h1 id="hero-title">Brot wie bei <em>Oma</em> – frisch aus unserem Backofen.</h1>
+          <p class="lede">Artisanale Sauerteigbrote und süße Gebäck, langsam gereift und von Hand gebacken. Vorbestellen, samstags abholen – ganz ohne Supermarktregal.</p>
+          <a class="btn" href="#vorbestellen">Wochenend-Abholung buchen</a>
+          <div class="hero-meta">
+            <span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              36 Stunden Sauerteigreife
+            </span>
+            <span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Regionale Zutaten
+            </span>
+            <span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Abholung in Hamburg-Winterhude
+            </span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="https://images.pexels.com/photos/8633662/pexels-photo-8633662.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Frisch gebackene Sauerteigbrote auf rustikalem Holztablett" loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="warum" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="features-title">Warum Familien zu uns kommen</h2>
+          <p>Gutes Brot muss man nicht suchen – man bestellt es einfach voraus.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <h3>Langsam gereift, länger frisch</h3>
+            <p>Unser Teig reift über 36 Stunden bei kühler Temperatur. So entwickelt sich der volle Geschmack – und das Brot bleibt zu Hause deutlich länger saftig und frisch.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-2 8-5.5 8-11V5l-8-3-8 3v6c0 5.5 4 9 8 11Z"/></svg>
+            </span>
+            <h3>Nur echte Zutaten</h3>
+            <p>Mehl vom regionalen Hof, Meersalz, Wasser und unsere eigene Sauerteigkultur – sonst nichts. Keine Konservierungsstoffe, keine Backmischungen, keine langen Zutatenlisten.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/></svg>
+            </span>
+            <h3>Gebaut für den Wochenstart</h3>
+            <p>Sie bestellen unter der Woche in zwei Minuten vor und holen am Samstagmorgen ab. So haben die ganze Woche gutes Brot im Haus – ganz ohne Extra-Weg.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="stimmen" aria-labelledby="quotes-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="quotes-title">Was unsere Kundinnen und Kunden sagen</h2>
+          <p>Platzhalter-Texte – hier kommen später echte Stimmen aus dem Stadtteil.</p>
+        </div>
+        <div class="quotes">
+          <article class="quote">
+            <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span>
+            <blockquote>„Das Sauerteigbrot ist der Grund, warum unsere Kinder morgens freiwillig aufstehen. Der Unterschied zum Supermarktbrot ist gewaltig.“</blockquote>
+            <div class="who">
+              <span class="avatar" aria-hidden="true">SK</span>
+              <div><strong>Sabine Krüger</strong><span>Grundschullehrerin, Winterhude</span></div>
+            </div>
+          </article>
+          <article class="quote">
+            <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span>
+            <blockquote>„Samstagmorgen abholen, Sonntag croissants im Bett – unser Familienwochenende wäre ohne Goldkruste nur halb so schön.“</blockquote>
+            <div class="who">
+              <span class="avatar" aria-hidden="true">MT</span>
+              <div><strong>Markus Thomsen</strong><span>Ingenieur, Alsterdorf</span></div>
+            </div>
+          </article>
+          <article class="quote">
+            <span class="stars" aria-label="5 von 5 Sternen">★★★★★</span>
+            <blockquote>„Man schmeckt, dass hier jemand mit Liebe und Zeit backt. Bestellen läuft online in einer Minute, Abholen dauert zwei.“</blockquote>
+            <div class="who">
+              <span class="avatar" aria-hidden="true">AH</span>
+              <div><strong>Anke Hartmann</strong><span>Erzieherin, Barmbek</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta" id="vorbestellen" aria-labelledby="cta-title">
+      <div class="wrap">
+        <h2 id="cta-title">Sichern Sie sich Ihr Brot fürs Wochenende</h2>
+        <p>Jedes Brot wird frisch für Sie gebacken – begrenzte Stückzahl pro Samstags-Abholung. Jetzt Platz sichern und entspannt abholen.</p>
+        <a class="btn btn-invert" href="#vorbestellen">Jetzt vorbestellen – Abholung am Samstag</a>
+        <small>Abholung: Samstag, 9–12 Uhr · Winterhude · Bezahlung bei Abholung</small>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand" aria-hidden="true">Goldkruste</div>
+      <p>Platzhalter-Impressum · Goldkruste Mikro-Bäckerei, Hamburg · © 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>
